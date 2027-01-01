@@ -134,7 +134,8 @@ function drawRoute() {
   const place = (count, seed, room, draw) => repeat(count, (index) => {
     const x = noise(index + seed) * width;
     const y = points[0][1] * 0.25 + noise(index + seed + 500) * (height - points[0][1] * 0.4);
-    return clear(x, y, gap + room) ? draw(x, y, index) : '';
+    const underHeading = y < points[0][1] && Math.abs(x - width / 2) < Math.max(360, width * 0.3);
+    return !underHeading && clear(x, y, gap + room) ? draw(x, y, index) : '';
   });
   const tufts = place(Math.round(height / 16), 300, -22, (x, y) => `<path d="M${x} ${y}l-4-8m4 8v-10m0 10 5-8" stroke="var(--tuft)" stroke-width="2.4" fill="none" stroke-linecap="round"/>`);
   const landmarkSpots = narrow ? [] : points.slice(1, -1).map(([x, y], index) => index % 2 ? [Math.max(70, x - 250), y + 40] : [Math.min(width - 70, x + 250), y - 30]);
