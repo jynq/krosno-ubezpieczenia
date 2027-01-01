@@ -1,0 +1,8 @@
+{
+  "name": "krosno-ubezpieczenia-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prototype": "node build.mjs && open index.html"
+  }
+}
