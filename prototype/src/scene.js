@@ -8,6 +8,7 @@ const SCENE_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hid
   <linearGradient id="pane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d8794"/><stop offset=".5" stop-color="#2c4a54"/><stop offset="1" stop-color="#1b323a"/></linearGradient>
   <linearGradient id="bodywork" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#eef1ef"/><stop offset="1" stop-color="#b9c4c5"/></linearGradient>
   <linearGradient id="fiat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eceeec"/><stop offset=".55" stop-color="#d8dcd9"/><stop offset="1" stop-color="#b4bbb8"/></linearGradient>
+  <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#aeb9be"/><stop offset=".65" stop-color="#eef3f5"/><stop offset="1" stop-color="#66737a"/></linearGradient>
   <linearGradient id="redwork" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2404c"/><stop offset="1" stop-color="#9a1724"/></linearGradient>
   <linearGradient id="fuselage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#eef3f5"/><stop offset="1" stop-color="var(--plane-shade)"/></linearGradient>
   <linearGradient id="crop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--wheat)"/><stop offset="1" stop-color="var(--wheat-line)"/></linearGradient>
@@ -68,7 +69,6 @@ const hubcap = (x, y, rx, ry) => `<g transform="translate(${x} ${y}) scale(${rx 
 
 // Front three-quarter view of Łukasz's Fiat 125p, plate RK 21A.
 const FIAT = `<g transform="translate(-193.5 -97.6) scale(.194)"><g transform="matrix(1 .083 0 1 0 -60)">
-  <path d="M200 600q20 44 80 46l90-6v-44z" fill="#1d1f22" opacity=".7"/>
   <path d="M1700 544h60l2 80h-56z" fill="#26282b"/>
   <path d="M88 372q6-26 50-42l350-36 130-188q20-28 70-32l320-12q330-2 420 22 40 12 60 40l92 156 190 16q54 8 58 44l4 112-24 16-8 62-56 14-26 4L1726 562C1726 487 1665 431 1590 437C1515 443 1454 509 1454 584L905 630C905 555 844 499 769 505C694 511 633 577 633 652L510 606 436 576 118 524 92 476z" fill="url(#fiat)" stroke="#9aa3a2" stroke-width="5"/>
   <path d="M100 368q10-22 44-32l354-40 430 12-376 104-40 10z" fill="#c9cfcd"/><path d="M512 412l416-104M955 330l8 260q2 40-40 46" fill="none" stroke="#aab2b1" stroke-width="5"/>
@@ -81,7 +81,7 @@ const FIAT = `<g transform="translate(-193.5 -97.6) scale(.194)"><g transform="m
   <path d="M520 272 622 124q16-22 52-24l306-2-42 196-26 10-366-22zM1045 120h160l32 170-228 10-34-10zM1232 112h148q20 2 34 22l82 144-232 8zM1400 128l24 152" fill="none" stroke="#e8eded" stroke-width="9"/>
   <path d="M1510 236h46v28h-46z" fill="#8d9698"/>
   <path d="M962 310v278h320V300M1282 300l6 256 148-12M1500 282q30 60 30 150" fill="none" stroke="#9ba4a3" stroke-width="5"/>
-  <path d="M960 450L1826 386" stroke="#fff" stroke-width="5" opacity=".8"/>
+  <path d="M960 485L1826 413" stroke="#fff" stroke-width="14"/><path d="M960 498L1826 426" stroke="#7d888a" stroke-width="7"/>
   <path d="M905 607L1454 561" stroke="#eef2f2" stroke-width="22"/><path d="M905 621L1454 575" stroke="#7d888a" stroke-width="7"/>
   <g stroke="#6d797a" stroke-width="5" fill="#eef2f2"><rect x="1216" y="336" width="62" height="18" rx="9"/><rect x="1486" y="322" width="62" height="18" rx="9"/><path d="M1002 262l62-6v40l-56 6zM996 302l-8 24h20l4-24z"/></g>
   <circle cx="570" cy="420" r="13" fill="#f29a2e"/><circle cx="1782" cy="354" r="9" fill="#9aa3a2"/>
@@ -91,10 +91,13 @@ const FIAT = `<g transform="translate(-193.5 -97.6) scale(.194)"><g transform="m
   <g fill="#fff"><circle cx="140" cy="436" r="9"/><circle cx="202" cy="440" r="9"/><circle cx="413" cy="451" r="10"/><circle cx="475" cy="457" r="10"/></g>
   <path d="M86 398l18-2 8 50-16 4zM500 426l26 2 12 52-26 2z" fill="#f29a2e"/><path d="M280 428h18v38h-18z" fill="#a3182a"/>
   <g fill="#6a332e" stroke="#3d1c19" stroke-width="5"><rect x="168" y="444" width="52" height="74" rx="24"/><rect x="304" y="458" width="56" height="78" rx="26"/></g>
-  <path d="M86 514q30-14 60-2l380 44 84-12q14 14-4 32l-82 10-390-42q-46-6-48-30z" fill="#e4e9e9" stroke="#79858a" stroke-width="6"/>
-  <g stroke="#79858a" stroke-width="24" stroke-linecap="round" fill="none"><path d="M130 516q4 40 26 62M408 540q6 40 30 62"/></g>
+  <path d="M88 520L520 576 640 594 638 656 540 682 190 636Q104 624 94 574Z" fill="url(#fiat)" stroke="#5d686d" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M430 622l150 20M428 640l120 16" stroke="#5d686d" stroke-width="7" stroke-linecap="round"/>
+  <path d="M66 486q4-26 40-22l422 52 84-16q32-2 28 30-2 26-30 34l-80 20q-12 3-26 1l-412-54q-30-6-26-45z" fill="url(#chrome)" stroke="#3c474c" stroke-width="9"/>
+  <path d="M84 490l442 56 92-18" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+  <g fill="url(#chrome)" stroke="#3c474c" stroke-width="8"><rect x="140" y="454" width="36" height="112" rx="17"/><rect x="424" y="490" width="38" height="116" rx="18"/></g>
   <path d="M1776 446l74-6q22 12 6 30l-80 12z" fill="#e4e9e9" stroke="#79858a" stroke-width="6"/>
-  <path d="M206 576l154 12v54l-154-14z" fill="#f2c230" stroke="#222" stroke-width="5"/><path d="M208 578l18 1v48l-18-2z" fill="#245e9c"/><text x="288" y="623" transform="rotate(4 288 610)" text-anchor="middle" font-size="40" font-weight="800" fill="#17170f">RK 21A</text>
+  <path d="M204 568l176 21v62l-176-21z" fill="#f7c72f" stroke="#17170f" stroke-width="6"/><path d="M207 571l21 3v56l-21-3z" fill="#245e9c"/><text x="300" y="625" transform="rotate(7 300 610)" text-anchor="middle" font-size="46" font-weight="800" fill="#17170f">RK 21A</text>
   </g>
   <path d="M633 645a136 136 0 0 1 272 0z" fill="#1d1f22"/><path d="M1454 645a136 136 0 0 1 272 0z" fill="#1d1f22"/>
   ${hubcap(769, 645, 100, 100)}${hubcap(1590, 645, 100, 100)}
