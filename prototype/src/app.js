@@ -1,4 +1,4 @@
-const VARIANTS = { D: 'Co jeśli', E: 'Trasa', F: 'Pocztówka', A: 'Szyld', B: 'Okolica', C: 'Wycena' };
+const VARIANTS = { A: 'Szyld', D: 'Co jeśli', E: 'Trasa' };
 const LOGO = '{{img:logo.png}}';
 const OFFICE = '{{img:office.webp}}';
 
@@ -11,7 +11,7 @@ const requested = (new URLSearchParams(location.search).get('variant') ?? 'D').t
 const state = {
   variant: VARIANTS[requested] ? requested : 'D',
   language: store.get('language') === 'en' ? 'en' : 'pl',
-  service: 'auto', older: false, step: 1, when: null, sent: false, menu: false,
+  service: 'auto', older: false, sent: false, menu: false,
 };
 
 const app = document.getElementById('app');
@@ -82,6 +82,8 @@ const sentNote = () => `<p class="sent" role="status">${t('sent')}</p>`;
 const field = (id, label, type, autocomplete) => `<label for="${id}">${label}<input id="${id}" type="${type}" autocomplete="${autocomplete}"></label>`;
 const consent = () => `<label class="check" for="consent"><input id="consent" type="checkbox" required><span>${t('consent')}</span></label>`;
 
+const mapFrame = () => `<iframe class="map" title="${t('mapTitle')}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=ul.+Kazimierza+Pu%C5%BCaka+6,+38-400+Krosno&z=16&hl=${state.language}&output=embed"></iframe>`;
+
 const contactForm = () => state.sent ? sentNote() : `
   <form class="form">
     ${field('name', t('name'), 'text', 'given-name')}
@@ -133,79 +135,18 @@ function VariantA() {
       <dl><div><dt>2015</dt><dd>${t('factYear')}</dd></div><div><dt>19+</dt><dd>${t('factCompanies')}</dd></div><div><dt>Pużaka 6</dt><dd>${t('factPlace')}</dd></div></dl>
     </section>
     <section class="band" id="news"><h2>${t('newsTitle')}</h2>${newsNote()}<ul class="rows">${visiblePosts().map((post) => `<li><time datetime="${post[0]}">${formatDate(post[0])}</time>${postLink(post)}</li>`).join('')}</ul>${olderButton()}</section>
-    <section class="band contact-a" id="contact"><div><h2>${t('contactTitle')}</h2>${contactDetails()}<h3>${t('hours')}</h3>${hoursTable()}</div>${contactForm()}</section>
+    <section class="band contact-a" id="contact"><div><h2>${t('contactTitle')}</h2>${contactDetails()}<h3>${t('hours')}</h3>${hoursTable()}</div>${contactForm()}${mapFrame()}</section>
   </main>${footer()}${callBar()}`;
 }
 
-const scenePanel = () => {
-  const service = localized(SERVICES.find((item) => item.key === state.service));
-  return `<div><h2>${service.name}</h2><p>${service.text}</p></div>
-    <div><h3>${t('covers')}</h3><ul>${service.covers.map((cover) => `<li>${cover}</li>`).join('')}</ul></div>
-    <div class="actions"><a class="button" href="#contact" data-pick="${state.service}">${t('askAbout')}</a><a class="button quiet" href="${PHONE_LINK}">${icon('phone')}${PHONE}</a></div>`;
-};
-
-function VariantB() {
-  return `
-  ${header()}
-  <main>
-    <section class="hero-b" id="services">
-      <div class="intro"><h1>${t('heroB')}</h1><p>${t('leadB')}</p></div>
-      <div class="stage">${sceneMarkup(state.language, state.service)}</div>
-      <div class="chips">${SERVICES.map((service) => `<button data-service="${service.key}" aria-pressed="${service.key === state.service}">${localized(service).object}</button>`).join('')}</div>
-      <div class="panel" aria-live="polite">${scenePanel()}</div>
-    </section>
-    <section class="band help"><h2>${t('helpTitle')}</h2><div>${t('help').map(([title, text, path]) => `<article><h3>${title}</h3><p>${text}</p>${path ? `<a href="${SITE}${path}" target="_blank" rel="noopener">${t('helpRead')}</a>` : `<a href="${PHONE_LINK}">${PHONE}</a>`}</article>`).join('')}</div></section>
-    <section class="band" id="news"><h2>${t('newsTitle')}</h2>${newsNote()}<div class="mosaic">${visiblePosts().map((post) => `<article class="${post[3] ? 'pictured' : ''}">${post[3] ? `<img src="${post[3]}" alt="">` : ''}<div><time datetime="${post[0]}">${formatDate(post[0])}</time><h3>${postLink(post)}</h3></div></article>`).join('')}</div>${olderButton()}</section>
-    <section class="about-b" id="about"><img src="${OFFICE}" alt="${t('photoAlt')}"><div><h2>${t('aboutTitle')}</h2><p>${t('aboutText')}</p>${hoursTable()}${status()}</div></section>
-    <section class="band contact-b" id="contact"><div><h2>${t('contactTitle')}</h2>${contactDetails()}</div>${contactForm()}</section>
-  </main>${footer()}${callBar()}`;
-}
-
-function quoteStep() {
-  if (state.sent) return sentNote();
-  const heading = [t('stepWhat'), t('stepWhen'), t('stepWho')][state.step - 1];
-  const bodies = [
-    () => `<div class="choices">${SERVICES.map((service) => `<button type="button" data-service="${service.key}" aria-pressed="${service.key === state.service}"><strong>${localized(service).object}</strong><span>${localized(service).line}</span></button>`).join('')}</div>`,
-    () => `<div class="choices">${t('when').map((label, index) => `<button type="button" data-when="${index}" aria-pressed="${index === state.when}"><strong>${label}</strong></button>`).join('')}</div>`,
-    () => `<div class="fields">${field('name', t('name'), 'text', 'given-name')}${field('phone', t('phoneField'), 'tel', 'tel')}${field('email', t('emailField'), 'email', 'email')}${consent()}</div>`,
-  ];
-  return `<form class="quote"><p class="progress">${fill(t('step'), { n: state.step })}<progress max="3" value="${state.step}"></progress></p><h2>${heading}</h2>${bodies[state.step - 1]()}
-    <div class="actions">${state.step > 1 ? `<button type="button" class="button quiet" data-action="back">${t('back')}</button>` : ''}${state.step < 3 ? `<button type="button" class="button" data-action="next">${t('next')}</button>` : `<button class="button">${t('send')}</button>`}</div></form>`;
-}
-
-function VariantC() {
-  return `
-  <div class="split" id="top">
-    <aside>
-      <div class="aside-head">${brand()}<div class="tools">${tools()}</div></div>
-      <nav>${navigation()}</nav>
-      <div class="aside-contact">
-        <a class="plate" href="${PHONE_LINK}"><small>PL</small><b>${PHONE}</b></a>
-        ${status()}
-        ${hoursTable()}
-        <p>${t('address')}<br><a href="${MAP_LINK}" target="_blank" rel="noopener">${t('directions')}</a></p>
-      </div>
-    </aside>
-    <main>
-      <section class="hero-c"><h1>${t('heroC')}</h1><p>${t('leadC')}</p><div id="quote">${quoteStep()}</div></section>
-      <section id="services"><h2>${t('offerTitle')}</h2><div class="offer">${SERVICES.map((service) => `<article><h3>${localized(service).name}</h3><p>${localized(service).text}</p><p class="covers">${localized(service).covers.join(' · ')}</p></article>`).join('')}</div></section>
-      <section id="news"><h2>${t('newsTitle')}</h2>${newsNote()}<ul class="rows">${visiblePosts().map((post) => `<li><time datetime="${post[0]}">${formatDate(post[0])}</time>${postLink(post)}</li>`).join('')}</ul>${olderButton()}</section>
-      <section id="about"><h2>${t('aboutTitle')}</h2><p>${t('aboutText')}</p><img src="${OFFICE}" alt="${t('photoAlt')}"></section>
-      <section id="contact"><h2>${t('contact')}</h2>${contactDetails()}</section>
-      ${footer()}
-    </main>
-  </div>${callBar()}`;
-}
-
-const views = { A: VariantA, B: VariantB, C: VariantC, D: VariantD, E: VariantE, F: VariantF };
-const FULL_SCENE = [0, 60, 1440, 640];
+const views = { A: VariantA, D: VariantD, E: VariantE };
 let camera = null;
 let cameraRun = 0;
 
 function moveCamera(animate) {
   const scene = document.getElementById('scene');
   if (!scene) return;
-  const target = state.variant === 'D' ? EVENT_FOCUS[state.service] : matchMedia('(max-width: 760px)').matches ? SERVICES.find((item) => item.key === state.service).focus : FULL_SCENE;
+  const target = EVENT_FOCUS[state.service];
   const start = camera ?? target;
   const run = (cameraRun += 1);
   const show = (box) => { camera = box; scene.setAttribute('viewBox', box.join(' ')); };
@@ -224,7 +165,7 @@ function moveCamera(animate) {
 function render() {
   document.documentElement.lang = state.language;
   document.body.dataset.variant = state.variant;
-  app.innerHTML = views[state.variant]();
+  app.innerHTML = SCENE_DEFS + views[state.variant]();
   camera = null;
   moveCamera(false);
   refreshExtras();
@@ -265,33 +206,27 @@ function toggleTheme(button) {
 function pickService(key) {
   state.service = key;
   document.querySelectorAll('[data-service]').forEach((element) => element.setAttribute('aria-pressed', element.dataset.service === key));
-  const panel = document.querySelector('.panel');
-  if (panel) panel.innerHTML = scenePanel();
   const select = document.getElementById('kind');
   if (select) select.value = key;
   refreshExtras();
   moveCamera(true);
 }
 
-const showStep = (step) => { state.step = step; document.getElementById('quote').innerHTML = quoteStep(); };
 
 const actions = {
   theme: toggleTheme,
   language() { state.language = state.language === 'pl' ? 'en' : 'pl'; store.set('language', state.language); render(); },
   menu() { state.menu = !state.menu; render(); },
   older() { state.older = true; const position = scrollY; render(); scrollTo(0, position); },
-  next() { showStep(state.step + 1); },
-  back() { showStep(state.step - 1); },
 };
 
 document.addEventListener('click', (event) => {
-  const target = event.target.closest('[data-action], [data-service], [data-pick], [data-when], [data-turn], .top nav a');
+  const target = event.target.closest('[data-action], [data-service], [data-pick], [data-turn], .top nav a');
   if (!target) return;
-  const { action, service, pick, when, turn } = target.dataset;
+  const { action, service, pick, turn } = target.dataset;
   if (action) actions[action](target);
   else if (service) pickService(service);
   else if (pick) pickService(pick);
-  else if (when) { state.when = Number(when); showStep(2); }
   else if (turn) turnVariant(Number(turn));
   else if (state.menu) { state.menu = false; document.querySelector('.top').classList.remove('menu-open'); }
 });
