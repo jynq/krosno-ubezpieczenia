@@ -1,4 +1,4 @@
-const VARIANTS = { A: 'Szyld', B: 'Okolica', C: 'Wycena' };
+const VARIANTS = { D: 'Co jeśli', E: 'Trasa', F: 'Pocztówka', A: 'Szyld', B: 'Okolica', C: 'Wycena' };
 const LOGO = '{{img:logo.png}}';
 const OFFICE = '{{img:office.webp}}';
 
@@ -7,9 +7,9 @@ const store = {
   set(key, value) { try { localStorage.setItem(key, value); } catch {} },
 };
 
-const requested = (new URLSearchParams(location.search).get('variant') ?? 'A').toUpperCase();
+const requested = (new URLSearchParams(location.search).get('variant') ?? 'D').toUpperCase();
 const state = {
-  variant: VARIANTS[requested] ? requested : 'A',
+  variant: VARIANTS[requested] ? requested : 'D',
   language: store.get('language') === 'en' ? 'en' : 'pl',
   service: 'auto', older: false, step: 1, when: null, sent: false, menu: false,
 };
@@ -197,7 +197,7 @@ function VariantC() {
   </div>${callBar()}`;
 }
 
-const views = { A: VariantA, B: VariantB, C: VariantC };
+const views = { A: VariantA, B: VariantB, C: VariantC, D: VariantD, E: VariantE, F: VariantF };
 const FULL_SCENE = [0, 60, 1440, 640];
 let camera = null;
 let cameraRun = 0;
@@ -205,7 +205,7 @@ let cameraRun = 0;
 function moveCamera(animate) {
   const scene = document.getElementById('scene');
   if (!scene) return;
-  const target = matchMedia('(max-width: 760px)').matches ? SERVICES.find((item) => item.key === state.service).focus : FULL_SCENE;
+  const target = state.variant === 'D' ? EVENT_FOCUS[state.service] : matchMedia('(max-width: 760px)').matches ? SERVICES.find((item) => item.key === state.service).focus : FULL_SCENE;
   const start = camera ?? target;
   const run = (cameraRun += 1);
   const show = (box) => { camera = box; scene.setAttribute('viewBox', box.join(' ')); };
@@ -225,7 +225,10 @@ function render() {
   document.documentElement.lang = state.language;
   document.body.dataset.variant = state.variant;
   app.innerHTML = views[state.variant]();
+  camera = null;
   moveCamera(false);
+  refreshExtras();
+  drawRoute();
   document.getElementById('switcher').innerHTML = `<button data-turn="-1" aria-label="Previous variant">←</button><span>${state.variant} (${VARIANTS[state.variant]})</span><button data-turn="1" aria-label="Next variant">→</button>`;
 }
 
@@ -266,6 +269,7 @@ function pickService(key) {
   if (panel) panel.innerHTML = scenePanel();
   const select = document.getElementById('kind');
   if (select) select.value = key;
+  refreshExtras();
   moveCamera(true);
 }
 
@@ -306,5 +310,5 @@ document.addEventListener('submit', (event) => {
   event.target.outerHTML = sentNote();
 });
 
-addEventListener('resize', () => moveCamera(false));
+addEventListener('resize', () => { moveCamera(false); drawRoute(); });
 render();

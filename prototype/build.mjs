@@ -12,6 +12,7 @@ const html = read('page.html')
   .replace('/*STYLES*/', () => read('styles.css'))
   .replace('/*CONTENT*/', () => read('content.js'))
   .replace('/*SCENE*/', () => read('scene.js'))
+  .replace('/*EXTRA*/', () => read('extra.js'))
   .replace('/*APP*/', () => read('app.js'))
   .replace(/\{\{img:([\w.-]+)\}\}/g, (_, name) => toDataUri(name));
 
