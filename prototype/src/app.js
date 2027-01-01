@@ -1,4 +1,4 @@
-const VARIANTS = { A: 'Szyld', D: 'Co jeśli', E: 'Trasa' };
+const VARIANTS = { A: 'Szyld', B: 'Co jeśli', C: 'Trasa' };
 const LOGO = '{{img:logo.png}}';
 const OFFICE = '{{img:office.webp}}';
 
@@ -7,9 +7,9 @@ const store = {
   set(key, value) { try { localStorage.setItem(key, value); } catch {} },
 };
 
-const requested = (new URLSearchParams(location.search).get('variant') ?? 'D').toUpperCase();
+const requested = (new URLSearchParams(location.search).get('variant') ?? 'A').toUpperCase();
 const state = {
-  variant: VARIANTS[requested] ? requested : 'D',
+  variant: VARIANTS[requested] ? requested : 'A',
   language: store.get('language') === 'en' ? 'en' : 'pl',
   service: 'auto', older: false, sent: false, menu: false,
 };
@@ -139,7 +139,7 @@ function VariantA() {
   </main>${footer()}${callBar()}`;
 }
 
-const views = { A: VariantA, D: VariantD, E: VariantE };
+const views = { A: VariantA, B: VariantB, C: VariantC };
 let camera = null;
 let cameraRun = 0;
 

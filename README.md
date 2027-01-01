@@ -5,7 +5,7 @@ Redesign of the website of an insurance agency in Krosno, Poland. At this stage 
 Preview: https://krosno-ubezpieczenia.jyn.com.pl
 
 - Polish and English, light and dark theme
-- Variants: `?variant=D`, `?variant=E`, `?variant=A`
+- Variants: `?variant=A`, `?variant=B`, `?variant=C`
 - The form sends nothing, and search engines are asked not to index the page
 
 ## Running

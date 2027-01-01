@@ -5,7 +5,7 @@ Nowa odsłona strony agencji ubezpieczeniowej w Krośnie. Na tym etapie repozyto
 Podgląd: https://krosno-ubezpieczenia.jyn.com.pl
 
 - Język polski i angielski, motyw jasny i ciemny
-- Wersje: `?variant=D`, `?variant=E`, `?variant=A`
+- Wersje: `?variant=A`, `?variant=B`, `?variant=C`
 - Formularz niczego nie wysyła, a wyszukiwarki dostają prośbę o nieindeksowanie strony
 
 ## Uruchomienie

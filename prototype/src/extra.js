@@ -51,11 +51,11 @@ const sharedEnd = (id) => `
   ${id === 'about' ? `<section class="about-b" id="about"><img src="${OFFICE}" alt="${t('photoAlt')}"><div><h2>${t('aboutTitle')}</h2><p>${t('aboutText')}</p>${hoursTable()}${status()}</div></section>` : ''}
   <section class="band contact-b" id="contact"><div><h2>${t('contactTitle')}</h2>${contactDetails()}</div>${contactForm()}${mapFrame()}</section>`;
 
-function VariantD() {
+function VariantB() {
   return `
   ${header()}
   <main>
-    <section class="hero-d" id="services">
+    <section class="hero-b" id="services">
       <div class="questions">
         <h1>${extra('hero')}</h1>
         <p>${extra('lead')}</p>
@@ -79,7 +79,7 @@ const topBale = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-13" y="
 const topHouse = (x, y, turn) => `<g transform="translate(${x} ${y}) rotate(${turn})"><path d="M-34-22h80v60h-80z" fill="rgb(0 0 0 / .2)"/><path d="M-40-28h80v28h-80z" fill="var(--roof)"/><path d="M-40 0h80v28h-80z" fill="var(--roof-shade)"/><path d="M-40-28h80v56h-80z" fill="url(#tiles)"/><path d="M-42 0h84" stroke="#c98a6c" stroke-width="4"/><path d="M16-18h11v11H16z" fill="#a4523c" stroke="#5f2a1c" stroke-width="2"/><path d="M-26-19h14v10h-14z" fill="url(#glass)" stroke="#fff" stroke-width="1.5"/></g>`;
 const pond = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-84 4q-8-44 44-46 40-18 84 6 50 10 40 46-16 38-72 30-84 14-96-36z" fill="#c9b98a"/><path d="M-74 4q-6-36 40-38 36-16 74 6 42 8 34 38-14 30-62 24-76 12-86-30z" fill="#4f9fb8"/><path d="M-40-12h34M-14 6h44M14-18h26M-30 20h30" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/><g fill="#5f9a46"><circle cx="-46" cy="6" r="8"/><circle cx="46" cy="14" r="7"/><circle cx="34" cy="22" r="6"/></g><circle cx="-46" cy="6" r="3" fill="#f4b6c8"/></g>`;
 
-function VariantE() {
+function VariantC() {
   return `
   ${header()}
   <main>
