@@ -7,7 +7,7 @@ const SITE = 'https://krosno-ubezpieczenia.pl';
 const TEXT = {
   pl: {
     services: 'Ubezpieczenia', news: 'Aktualności', about: 'O nas', contact: 'Kontakt',
-    call: 'Zadzwoń', quote: 'Wyceń ubezpieczenie', directions: 'Pokaż dojazd', fiatTitle: 'Szukaj Fiata RK 21A', fiatText: 'Jasnoszary Fiat 125p to auto Łukasza, właściciela biura. Po nim poznasz, że jesteś na miejscu.', mapTitle: 'Mapa Google: biuro przy ul. Pużaka 6 w Krośnie',
+    call: 'Zadzwoń', quote: 'Wyceń ubezpieczenie', directions: 'Pokaż dojazd', fiatTitle: 'Szukaj Fiata RK\u00a021A', fiatText: 'Jasnoszary Fiat 125p to auto Łukasza, właściciela biura. Po nim poznasz, że jesteś na miejscu.', mapTitle: 'Mapa Google: biuro przy ul. Pużaka 6 w Krośnie',
     themeLabel: 'Zmień motyw', languageLabel: 'Switch to English', languageShort: 'EN', menu: 'Menu',
     openNow: 'Teraz otwarte, do {time}', closedNow: 'Teraz zamknięte. Otwieramy: {day}, {time}',
     days: ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'],
@@ -15,7 +15,7 @@ const TEXT = {
     address: 'ul. Kazimierza Pużaka 6, 38-400 Krosno',
     heroA: 'Ubezpieczenia w Krośnie. Po co przepłacać?',
     leadA: 'Przyjdź na Pużaka 6 i sprawdź. Porównamy oferty ponad 19 towarzystw i powiemy wprost, co która polisa obejmuje, a czego nie.',
-    photoAlt: 'Biuro Multi-Polisa przy ul. Pużaka 6 w Krośnie, przed nim jasnoszary Fiat 125p Łukasza na żółtych tablicach RK 21A',
+    photoAlt: 'Biuro Multi-Polisa przy ul. Pużaka 6 w Krośnie, przed nim jasnoszary Fiat 125p Łukasza na żółtych tablicach RK\u00a021A',
     listTitle: 'Co u nas ubezpieczysz',
     stepsTitle: 'Od telefonu do polisy',
     steps: [
@@ -36,7 +36,7 @@ const TEXT = {
   },
   en: {
     services: 'Insurance', news: 'News', about: 'About', contact: 'Contact',
-    call: 'Call', quote: 'Get a quote', directions: 'Get directions', fiatTitle: 'Look for Fiat RK 21A', fiatText: 'The light grey Fiat 125p belongs to Łukasz, who runs the office. When you see it, you have arrived.', mapTitle: 'Google map: the office at ul. Pużaka 6 in Krosno',
+    call: 'Call', quote: 'Get a quote', directions: 'Get directions', fiatTitle: 'Look for Fiat RK\u00a021A', fiatText: 'The light grey Fiat 125p belongs to Łukasz, who runs the office. When you see it, you have arrived.', mapTitle: 'Google map: the office at ul. Pużaka 6 in Krosno',
     themeLabel: 'Change theme', languageLabel: 'Przełącz na polski', languageShort: 'PL', menu: 'Menu',
     openNow: 'Open now, until {time}', closedNow: 'Closed now. Opens: {day}, {time}',
     days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
@@ -44,7 +44,7 @@ const TEXT = {
     address: 'ul. Kazimierza Pużaka 6, 38-400 Krosno',
     heroA: 'Insurance in Krosno. Why overpay?',
     leadA: 'Drop by Pużaka 6 and see for yourself. We compare offers from over 19 insurers and tell you plainly what each policy covers and what it does not.',
-    photoAlt: 'The Multi-Polisa office at ul. Pużaka 6 in Krosno with Łukasz’s light grey Fiat 125p in front, on yellow plates RK 21A',
+    photoAlt: 'The Multi-Polisa office at ul. Pużaka 6 in Krosno with Łukasz’s light grey Fiat 125p in front, on yellow plates RK\u00a021A',
     listTitle: 'What you can insure with us',
     stepsTitle: 'From a phone call to a policy',
     steps: [
