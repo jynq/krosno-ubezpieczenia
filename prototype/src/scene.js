@@ -67,10 +67,10 @@ const hayBale = (x, y, size) => `<g transform="translate(${x} ${y})"><ellipse cx
 const hubcap = (x, y, rx, ry) => `<g transform="translate(${x} ${y}) scale(${rx / 100} ${ry / 100})"><circle r="118" fill="#222427"/><circle r="104" fill="none" stroke="#3d4044" stroke-width="5"/><circle r="80" fill="#c3cbcc"/><circle r="72" fill="#eef1f1"/>${repeat(10, (index) => `<ellipse cy="-55" rx="8" ry="11" fill="#55606a" transform="rotate(${index * 36})"/>`)}<circle r="40" fill="#cfd6d7" stroke="#98a3a5" stroke-width="4"/><ellipse cx="-10" cy="-12" rx="17" ry="12" fill="#fff"/></g>`;
 
 // Front three-quarter view of Łukasz's Fiat 125p, plate RK 21A.
-const FIAT = `<g transform="translate(-193.5 -97.6) scale(.194) matrix(1 .083 0 1 0 -60)">
+const FIAT = `<g transform="translate(-193.5 -97.6) scale(.194)"><g transform="matrix(1 .083 0 1 0 -60)">
   <path d="M200 600q20 44 80 46l90-6v-44z" fill="#1d1f22" opacity=".7"/>
-  <path d="M1650 522h74l2 98h-68z" fill="#26282b"/>
-  <path d="M88 372q6-26 50-42l350-36 130-188q20-28 70-32l320-12q330-2 420 22 40 12 60 40l92 156 190 16q54 8 58 44l4 112-24 16-8 62-56 14-26 4q-6-132-118-132t-130 150l-560 44q-2-178-142-178-130 0-140 168l-118 6-74-30-318-52-26-48z" fill="url(#fiat)" stroke="#9aa3a2" stroke-width="5"/>
+  <path d="M1700 544h60l2 80h-56z" fill="#26282b"/>
+  <path d="M88 372q6-26 50-42l350-36 130-188q20-28 70-32l320-12q330-2 420 22 40 12 60 40l92 156 190 16q54 8 58 44l4 112-24 16-8 62-56 14-26 4L1726 562C1726 487 1665 431 1590 437C1515 443 1454 509 1454 584L905 630C905 555 844 499 769 505C694 511 633 577 633 652L510 606 436 576 118 524 92 476z" fill="url(#fiat)" stroke="#9aa3a2" stroke-width="5"/>
   <path d="M100 368q10-22 44-32l354-40 430 12-376 104-40 10z" fill="#c9cfcd"/><path d="M512 412l416-104M955 330l8 260q2 40-40 46" fill="none" stroke="#aab2b1" stroke-width="5"/>
   <path d="M520 272 622 124q16-22 52-24l306-2-42 196-26 10-366-22z" fill="url(#pane)"/>
   <path d="M1045 120h160l32 170-228 10-34-10zM1232 112h148q20 2 34 22l82 144-232 8z" fill="url(#pane)"/>
@@ -80,9 +80,9 @@ const FIAT = `<g transform="translate(-193.5 -97.6) scale(.194) matrix(1 .083 0 
   <path d="M640 120h70L600 280h-46zM1260 122h40l-36 160h-30z" fill="#fff" opacity=".22"/>
   <path d="M520 272 622 124q16-22 52-24l306-2-42 196-26 10-366-22zM1045 120h160l32 170-228 10-34-10zM1232 112h148q20 2 34 22l82 144-232 8zM1400 128l24 152" fill="none" stroke="#e8eded" stroke-width="9"/>
   <path d="M1510 236h46v28h-46z" fill="#8d9698"/>
-  <path d="M962 310v278h320V300M1282 300l6 256 176-14M1500 282q30 60 30 150" fill="none" stroke="#9ba4a3" stroke-width="5"/>
-  <path d="M960 428l866-52" stroke="#fff" stroke-width="5" opacity=".8"/>
-  <path d="M906 612l566-46" stroke="#eef2f2" stroke-width="22"/><path d="M906 626l566-46" stroke="#7d888a" stroke-width="7"/>
+  <path d="M962 310v278h320V300M1282 300l6 256 148-12M1500 282q30 60 30 150" fill="none" stroke="#9ba4a3" stroke-width="5"/>
+  <path d="M960 450L1826 386" stroke="#fff" stroke-width="5" opacity=".8"/>
+  <path d="M905 607L1454 561" stroke="#eef2f2" stroke-width="22"/><path d="M905 621L1454 575" stroke="#7d888a" stroke-width="7"/>
   <g stroke="#6d797a" stroke-width="5" fill="#eef2f2"><rect x="1216" y="336" width="62" height="18" rx="9"/><rect x="1486" y="322" width="62" height="18" rx="9"/><path d="M1002 262l62-6v40l-56 6zM996 302l-8 24h20l4-24z"/></g>
   <circle cx="570" cy="420" r="13" fill="#f29a2e"/><circle cx="1782" cy="354" r="9" fill="#9aa3a2"/>
   <path d="M96 396l440 28v100l-424-44z" fill="#3a4043"/>
@@ -95,7 +95,9 @@ const FIAT = `<g transform="translate(-193.5 -97.6) scale(.194) matrix(1 .083 0 
   <g stroke="#79858a" stroke-width="24" stroke-linecap="round" fill="none"><path d="M130 516q4 40 26 62M408 540q6 40 30 62"/></g>
   <path d="M1776 446l74-6q22 12 6 30l-80 12z" fill="#e4e9e9" stroke="#79858a" stroke-width="6"/>
   <path d="M206 576l154 12v54l-154-14z" fill="#f2c230" stroke="#222" stroke-width="5"/><path d="M208 578l18 1v48l-18-2z" fill="#245e9c"/><text x="288" y="623" transform="rotate(4 288 610)" text-anchor="middle" font-size="40" font-weight="800" fill="#17170f">RK 21A</text>
-  ${hubcap(728, 636, 104, 110)}${hubcap(1568, 578, 88, 96)}
+  </g>
+  <path d="M633 645a136 136 0 0 1 272 0z" fill="#1d1f22"/><path d="M1454 645a136 136 0 0 1 272 0z" fill="#1d1f22"/>
+  ${hubcap(769, 645, 100, 100)}${hubcap(1590, 645, 100, 100)}
 </g>`;
 
 const DRAWINGS = {
