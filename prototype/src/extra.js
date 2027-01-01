@@ -9,7 +9,7 @@ const EVENTS = {
       business: ['Ktoś wybije witrynę', 'Ubezpieczenie mienia firmy może objąć szyby, sprzęt i towar.'],
       life: ['Przyjdą gorsze dni', 'Polisa na życie daje bliskim pieniądze wtedy, gdy najtrudniej o nich myśleć.'],
     },
-    routeHero: 'Ubezpieczenia w Krośnie. Przejedźmy się.', routeLead: 'Przewijaj, a Fiat 125p Łukasza zawiezie Cię przez wszystko, co możesz u nas ubezpieczyć.', routeEnd: 'Jesteś na miejscu: Pużaka 6',
+    routeHero: 'Ubezpieczenia w Krośnie. Przejedźmy się.', routeLead: 'Przewijaj, a jasnoszary Fiat 125p zawiezie Cię przez wszystko, co możesz u nas ubezpieczyć.', routeEnd: 'Jesteś na miejscu: Pużaka 6',
   },
   en: {
     hero: 'What if…?', lead: 'Insurance in Krosno for all kinds of scenarios. Pick one and see which policy may help.', helps: 'Helpful insurance:', more: 'See what it covers', depends: 'The cover depends on the policy you choose.',
@@ -21,7 +21,7 @@ const EVENTS = {
       business: ['Someone breaks my shop window', 'Business property insurance may cover glass, equipment and stock.'],
       life: ['Harder days come', 'Life insurance gives your family money when it is hardest to think about it.'],
     },
-    routeHero: 'Insurance in Krosno. Let’s go for a ride.', routeLead: 'Scroll, and Łukasz’s Fiat 125p takes you past everything you can insure with us.', routeEnd: 'You have arrived: Pużaka 6',
+    routeHero: 'Insurance in Krosno. Let’s go for a ride.', routeLead: 'Scroll, and a light grey Fiat 125p takes you past everything you can insure with us.', routeEnd: 'You have arrived: Pużaka 6',
   },
 };
 const extra = (key) => EVENTS[state.language][key];

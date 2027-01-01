@@ -7,7 +7,7 @@ const SITE = 'https://krosno-ubezpieczenia.pl';
 const TEXT = {
   pl: {
     services: 'Ubezpieczenia', news: 'Aktualności', about: 'O nas', contact: 'Kontakt',
-    call: 'Zadzwoń', quote: 'Wyceń ubezpieczenie', directions: 'Pokaż dojazd', fiatTag: 'Fiat Łukasza', fiatTitle: 'Szukaj Fiata RK 21A', fiatText: 'Jasnoszary Fiat 125p to auto Łukasza, właściciela biura. Po nim poznasz, że jesteś na miejscu.', mapTitle: 'Mapa Google: biuro przy ul. Pużaka 6 w Krośnie',
+    call: 'Zadzwoń', quote: 'Wyceń ubezpieczenie', directions: 'Pokaż dojazd', fiatTitle: 'Szukaj Fiata RK 21A', fiatText: 'Jasnoszary Fiat 125p to auto Łukasza, właściciela biura. Po nim poznasz, że jesteś na miejscu.', mapTitle: 'Mapa Google: biuro przy ul. Pużaka 6 w Krośnie',
     themeLabel: 'Zmień motyw', languageLabel: 'Switch to English', languageShort: 'EN', menu: 'Menu',
     openNow: 'Teraz otwarte, do {time}', closedNow: 'Teraz zamknięte. Otwieramy: {day}, {time}',
     days: ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'],
@@ -36,7 +36,7 @@ const TEXT = {
   },
   en: {
     services: 'Insurance', news: 'News', about: 'About', contact: 'Contact',
-    call: 'Call', quote: 'Get a quote', directions: 'Get directions', fiatTag: 'Łukasz’s Fiat', fiatTitle: 'Look for Fiat RK 21A', fiatText: 'The light grey Fiat 125p belongs to Łukasz, who runs the office. When you see it, you have arrived.', mapTitle: 'Google map: the office at ul. Pużaka 6 in Krosno',
+    call: 'Call', quote: 'Get a quote', directions: 'Get directions', fiatTitle: 'Look for Fiat RK 21A', fiatText: 'The light grey Fiat 125p belongs to Łukasz, who runs the office. When you see it, you have arrived.', mapTitle: 'Google map: the office at ul. Pużaka 6 in Krosno',
     themeLabel: 'Change theme', languageLabel: 'Przełącz na polski', languageShort: 'PL', menu: 'Menu',
     openNow: 'Open now, until {time}', closedNow: 'Closed now. Opens: {day}, {time}',
     days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],

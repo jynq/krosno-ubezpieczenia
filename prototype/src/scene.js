@@ -175,7 +175,6 @@ const DRAWINGS = {
     <g transform="translate(976 612)">
       <ellipse cx="2" cy="45" rx="180" ry="11" fill="var(--shade)"/>
       ${FIAT}
-      <g class="owner-tag" transform="translate(34 0)"><path d="M-78-130h156q10 0 10 10v12q0 10-10 10H12l-12 11-12-11h-66q-10 0-10-10v-12q0-10 10-10z" fill="#fffdf4" stroke="#17170f" stroke-width="2.5"/><text y="-108" text-anchor="middle" font-size="19" font-weight="800" fill="#17170f">{owner}</text></g>
     </g>`,
 };
 
@@ -204,7 +203,7 @@ const cloud = (x, y, scale) => `<g transform="translate(${x} ${y}) scale(${scale
 function sceneMarkup(language, active) {
   const spots = ['travel', 'agricultural', 'property', 'life', 'business', 'auto'].map((key) => {
     const service = SERVICES.find((item) => item.key === key)[language];
-    return `<g class="spot" role="button" tabindex="0" data-service="${key}" aria-pressed="${key === active}" aria-label="${service.object}: ${service.name}">${DRAWINGS[key].replace('{owner}', TEXT[language].fiatTag)}</g>`;
+    return `<g class="spot" role="button" tabindex="0" data-service="${key}" aria-pressed="${key === active}" aria-label="${service.object}: ${service.name}">${DRAWINGS[key]}</g>`;
   });
   return `<svg id="scene" viewBox="0 60 1440 640" preserveAspectRatio="xMidYMid slice">
     <path d="M-400-400h2240v1000H-400z" fill="url(#sky)"/>
