@@ -188,7 +188,10 @@ function turnVariant(direction) {
 function toggleTheme(button) {
   const root = document.documentElement;
   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  const apply = () => { root.dataset.theme = next; };
+  const apply = () => {
+    root.dataset.theme = next;
+    document.querySelector('meta[name=theme-color]').content = next === 'dark' ? '#0d1a1e' : '#ffffff';
+  };
   store.set('theme', next);
   if (!document.startViewTransition || reducedMotion.matches) { apply(); return; }
   const box = button.getBoundingClientRect();

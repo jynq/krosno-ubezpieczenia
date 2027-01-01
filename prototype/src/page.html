@@ -5,12 +5,17 @@
 <title>Krosno-Ubezpieczenia prototyp</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<!-- The page has its own dark theme, so dark mode extensions must not recolour it. -->
+<meta name="darkreader-lock">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
 <script>
   (() => {
     let saved = null;
     try { saved = localStorage.getItem('theme'); } catch {}
     const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.querySelector('meta[name=theme-color]').content = dark ? '#0d1a1e' : '#ffffff';
   })();
 </script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
