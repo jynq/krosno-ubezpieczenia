@@ -9,7 +9,7 @@ const EVENTS = {
       business: ['Ktoś wybije witrynę', 'Ubezpieczenie mienia firmy może objąć szyby, sprzęt i towar.'],
       life: ['Przyjdą gorsze dni', 'Polisa na życie daje bliskim pieniądze wtedy, gdy najtrudniej o nich myśleć.'],
     },
-    routeHero: 'Ubezpieczenia w Krośnie. Przejedźmy się.', routeLead: 'Przewijaj, a biały Fiat zawiezie Cię przez wszystko, co możesz u nas ubezpieczyć.', routeEnd: 'Jesteś na miejscu: Pużaka 6',
+    routeHero: 'Ubezpieczenia w Krośnie. Przejedźmy się.', routeLead: 'Przewijaj, a Fiat 125p Łukasza zawiezie Cię przez wszystko, co możesz u nas ubezpieczyć.', routeEnd: 'Jesteś na miejscu: Pużaka 6',
   },
   en: {
     hero: 'What if…?', lead: 'Insurance in Krosno for all kinds of scenarios. Pick one and see which policy may help.', helps: 'Helpful insurance:', more: 'See what it covers', depends: 'The cover depends on the policy you choose.',
@@ -21,7 +21,7 @@ const EVENTS = {
       business: ['Someone breaks my shop window', 'Business property insurance may cover glass, equipment and stock.'],
       life: ['Harder days come', 'Life insurance gives your family money when it is hardest to think about it.'],
     },
-    routeHero: 'Insurance in Krosno. Let’s go for a ride.', routeLead: 'Scroll, and the white Fiat takes you past everything you can insure with us.', routeEnd: 'You have arrived: Pużaka 6',
+    routeHero: 'Insurance in Krosno. Let’s go for a ride.', routeLead: 'Scroll, and Łukasz’s Fiat 125p takes you past everything you can insure with us.', routeEnd: 'You have arrived: Pużaka 6',
   },
 };
 const extra = (key) => EVENTS[state.language][key];
@@ -48,7 +48,7 @@ const eventPanel = () => {
 
 const sharedEnd = (id) => `
   <section class="band" id="news"><h2>${t('newsTitle')}</h2>${newsNote()}<ul class="rows">${visiblePosts().map((post) => `<li><time datetime="${post[0]}">${formatDate(post[0])}</time>${postLink(post)}</li>`).join('')}</ul>${olderButton()}</section>
-  ${id === 'about' ? `<section class="about-b" id="about"><img src="${OFFICE}" alt="${t('photoAlt')}"><div><h2>${t('aboutTitle')}</h2><p>${t('aboutText')}</p>${hoursTable()}${status()}</div></section>` : ''}
+  ${id === 'about' ? `<section class="about-b" id="about"><img src="${OFFICE}" alt="${t('photoAlt')}"><div><h2>${t('aboutTitle')}</h2><p>${t('aboutText')}</p>${fiatCard()}${hoursTable()}${status()}</div></section>` : ''}
   <section class="band contact-b" id="contact"><div><h2>${t('contactTitle')}</h2>${contactDetails()}</div>${contactForm()}${mapFrame()}</section>`;
 
 function VariantB() {
@@ -72,7 +72,7 @@ const stopPicture = (key) => {
   return sceneMarkup(state.language, '').replace('id="scene"', `class="crop" aria-hidden="true"`).replace('viewBox="0 60 1440 640"', `viewBox="${x} ${y} ${width} ${height}"`).replace('<g id="overlay"></g>', '').replaceAll('role="button" tabindex="0"', '').replaceAll(/data-service="\w+"/g, '');
 };
 
-const TOP_CAR = `<g id="route-car"><rect x="-52" y="-18" width="118" height="50" rx="12" fill="rgb(0 0 0 / .28)"/><path d="M-40-28h19v8h-19zM22-28h19v8H22zM-40 20h19v8h-19zM22 20h19v8H22z" fill="#1c1c1c"/><path d="M-50-24H40q16 2 18 12v24q-2 10-18 12h-90q-8-1-8-9v-30q0-8 8-9z" fill="#fbfbf8"/><path d="M-50 15h104q-3 8-14 9h-90q-8-1-8-9z" fill="#cdd6d6"/><path d="M56-19h6v38h-6zM-63-20h6v40h-6z" fill="#dfe6e6" stroke="#8d9a9b"/><path d="M-32-18q-7 18 0 36l11-3v-30zM21-19q9 19 0 38l-12-4v-30z" fill="url(#pane)"/><path d="M-20-21h27l-3 5h-22zM-20 21h27l-3-5h-22z" fill="url(#pane)"/><rect x="-20" y="-15" width="28" height="30" rx="4" fill="#fff" stroke="#c6d0d0" stroke-width="1.5"/><path d="M-12-12h12v24h-12z" fill="none" stroke="#c6d0d0" stroke-width="1.5"/><path d="M28-17q14-1 26 3M28 17q14 1 26-3M30 0h24M-36-16h-16M-36 16h-16" stroke="#bcc7c7" stroke-width="1.8" fill="none"/><path d="M14-25l3-7h6l-2 7zM14 25l3 7h6l-2-7z" fill="#dfe6e6" stroke="#8d9a9b"/><g fill="#fff1b8" stroke="#8d9a9b"><circle cx="56" cy="-15" r="3.500"/><circle cx="57" cy="-8" r="3"/><circle cx="57" cy="8" r="3"/><circle cx="56" cy="15" r="3.500"/></g><path d="M-59-20h4v10h-4zM-59 10h4v10h-4z" fill="#c11f2d"/><path d="M61-8h4V8h-4z" fill="#f2c230"/></g>`;
+const TOP_CAR = `<g id="route-car"><rect x="-52" y="-18" width="118" height="50" rx="12" fill="rgb(0 0 0 / .28)"/><path d="M-40-28h19v8h-19zM22-28h19v8H22zM-40 20h19v8h-19zM22 20h19v8H22z" fill="#1c1c1c"/><path d="M-50-24H40q16 2 18 12v24q-2 10-18 12h-90q-8-1-8-9v-30q0-8 8-9z" fill="#dde1de"/><path d="M-50 15h104q-3 8-14 9h-90q-8-1-8-9z" fill="#bac1be"/><path d="M56-19h6v38h-6zM-63-20h6v40h-6z" fill="#dfe6e6" stroke="#8d9a9b"/><path d="M-32-18q-7 18 0 36l11-3v-30zM21-19q9 19 0 38l-12-4v-30z" fill="url(#pane)"/><path d="M-20-21h27l-3 5h-22zM-20 21h27l-3-5h-22z" fill="url(#pane)"/><rect x="-20" y="-15" width="28" height="30" rx="4" fill="#e8ebe8" stroke="#b4bcb9" stroke-width="1.5"/><path d="M-12-12h12v24h-12z" fill="none" stroke="#c6d0d0" stroke-width="1.5"/><path d="M28-17q14-1 26 3M28 17q14 1 26-3M30 0h24M-36-16h-16M-36 16h-16" stroke="#bcc7c7" stroke-width="1.8" fill="none"/><path d="M14-25l3-7h6l-2 7zM14 25l3 7h6l-2-7z" fill="#dfe6e6" stroke="#8d9a9b"/><g fill="#fff1b8" stroke="#8d9a9b"><circle cx="56" cy="-15" r="3.500"/><circle cx="57" cy="-8" r="3"/><circle cx="57" cy="8" r="3"/><circle cx="56" cy="15" r="3.500"/></g><path d="M-59-20h4v10h-4zM-59 10h4v10h-4z" fill="#c11f2d"/><path d="M61-8h4V8h-4z" fill="#f2c230"/></g>`;
 
 const topTree = (x, y, size, seed) => `<g transform="translate(${x} ${y}) rotate(${seed * 47})"><circle r="${size}" cx="${size * 0.2}" cy="${size * 0.24}" fill="rgb(0 0 0 / .2)"/>${repeat(7, (index) => `<circle r="${size * 0.48}" cx="${Math.cos(index * 0.9) * size * 0.55}" cy="${Math.sin(index * 0.9) * size * 0.55}" fill="var(--leaf)"/>`)}<circle r="${size * 0.6}" fill="var(--leaf)"/>${repeat(6, (index) => `<circle r="${size * 0.17}" cx="${(noise(seed + index) - 0.6) * size}" cy="${(noise(seed + index + 30) - 0.6) * size}" fill="var(--leaf-hi)"/>`)}</g>`;
 const topBale = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-13" y="-8" width="30" height="22" rx="4" fill="rgb(0 0 0 / .2)"/><rect x="-15" y="-11" width="30" height="22" rx="4" fill="var(--wheat)" stroke="var(--wheat-line)" stroke-width="2"/><path d="M-6-11v22M5-11v22" stroke="var(--wheat-line)" stroke-width="2"/></g>`;
@@ -90,7 +90,7 @@ function VariantC() {
         const service = localized(SERVICES.find((item) => item.key === key));
         return `<section class="stop"><div class="post">${stopPicture(key)}<div><h2>${service.name}</h2><p>${service.text}</p><details><summary>${t('covers')}</summary><ul>${service.covers.map((cover) => `<li>${cover}</li>`).join('')}</ul></details><a class="button" href="#contact" data-pick="${key}">${t('askAbout')}</a></div></div></section>`;
       }).join('')}
-      <section class="finish" id="about"><img src="${OFFICE}" alt="${t('photoAlt')}"><div><h2>${extra('routeEnd')}</h2><p>${t('aboutText')}</p>${status()}<a class="button" href="${MAP_LINK}" target="_blank" rel="noopener">${t('directions')}</a></div></section>
+      <section class="finish" id="about"><img src="${OFFICE}" alt="${t('photoAlt')}"><div><h2>${extra('routeEnd')}</h2><p>${t('aboutText')}</p>${fiatCard()}${status()}<a class="button" href="${MAP_LINK}" target="_blank" rel="noopener">${t('directions')}</a></div></section>
     </div>
     ${sharedEnd('')}
   </main>${footer()}${callBar()}`;

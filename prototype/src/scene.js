@@ -7,6 +7,7 @@ const SCENE_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hid
   <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--window-hi)"/><stop offset="1" stop-color="var(--window)"/></linearGradient>
   <linearGradient id="pane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d8794"/><stop offset=".5" stop-color="#2c4a54"/><stop offset="1" stop-color="#1b323a"/></linearGradient>
   <linearGradient id="bodywork" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#eef1ef"/><stop offset="1" stop-color="#b9c4c5"/></linearGradient>
+  <linearGradient id="fiat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eceeec"/><stop offset=".55" stop-color="#d8dcd9"/><stop offset="1" stop-color="#b4bbb8"/></linearGradient>
   <linearGradient id="redwork" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2404c"/><stop offset="1" stop-color="#9a1724"/></linearGradient>
   <linearGradient id="fuselage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#eef3f5"/><stop offset="1" stop-color="var(--plane-shade)"/></linearGradient>
   <linearGradient id="crop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--wheat)"/><stop offset="1" stop-color="var(--wheat-line)"/></linearGradient>
@@ -62,6 +63,40 @@ const wheel = (x, y, size) => `<g transform="translate(${x} ${y})"><circle r="${
 const tractorWheel = (x, y, size) => `<g transform="translate(${x} ${y})"><circle r="${size}" fill="none" stroke="#1c1c1c" stroke-width="7" stroke-dasharray="7 4.5"/><circle r="${size - 2}" fill="#2b2b2b"/><circle r="${size * 0.68}" fill="none" stroke="#454545" stroke-width="2"/><circle r="${size * 0.5}" fill="#f2c230"/><circle r="${size * 0.36}" fill="#cf9a14"/>${repeat(6, (index) => `<circle r="2" cy="-${size * 0.26}" fill="#5b4208" transform="rotate(${index * 60})"/>`)}<circle r="${size * 0.13}" fill="#f2c230"/></g>`;
 
 const hayBale = (x, y, size) => `<g transform="translate(${x} ${y})"><ellipse cx="4" cy="${size}" rx="${size * 1.6}" ry="5" fill="var(--shade)"/><path d="M0-${size}h${size * 1.1}a${size} ${size} 0 0 1 0 ${size * 2}H0z" fill="var(--wheat-line)"/><path d="M${size * 0.4}-${size}v${size * 2}M${size * 0.9}-${size}v${size * 2}" stroke="rgb(90 55 0 / .35)" stroke-width="1.5"/><circle r="${size}" fill="var(--wheat)"/><path d="M0-${size * 0.7}a${size * 0.7} ${size * 0.7} 0 1 1-${size * 0.6} ${size * 0.35}M0-${size * 0.35}a${size * 0.35} ${size * 0.35} 0 1 0 ${size * 0.3} ${size * 0.2}" fill="none" stroke="rgb(110 70 0 / .5)" stroke-width="2"/></g>`;
+
+const hubcap = (x, y, rx, ry) => `<g transform="translate(${x} ${y}) scale(${rx / 100} ${ry / 100})"><circle r="118" fill="#222427"/><circle r="104" fill="none" stroke="#3d4044" stroke-width="5"/><circle r="80" fill="#c3cbcc"/><circle r="72" fill="#eef1f1"/>${repeat(10, (index) => `<ellipse cy="-55" rx="8" ry="11" fill="#55606a" transform="rotate(${index * 36})"/>`)}<circle r="40" fill="#cfd6d7" stroke="#98a3a5" stroke-width="4"/><ellipse cx="-10" cy="-12" rx="17" ry="12" fill="#fff"/></g>`;
+
+// Front three-quarter view of Łukasz's Fiat 125p, plate RK 21A.
+const FIAT = `<g transform="translate(-193.5 -97.6) scale(.194) matrix(1 .083 0 1 0 -60)">
+  <path d="M200 600q20 44 80 46l90-6v-44z" fill="#1d1f22" opacity=".7"/>
+  <path d="M1650 522h74l2 98h-68z" fill="#26282b"/>
+  <path d="M88 372q6-26 50-42l350-36 130-188q20-28 70-32l320-12q330-2 420 22 40 12 60 40l92 156 190 16q54 8 58 44l4 112-24 16-8 62-56 14-26 4q-6-132-118-132t-130 150l-560 44q-2-178-142-178-130 0-140 168l-118 6-74-30-318-52-26-48z" fill="url(#fiat)" stroke="#9aa3a2" stroke-width="5"/>
+  <path d="M100 368q10-22 44-32l354-40 430 12-376 104-40 10z" fill="#c9cfcd"/><path d="M512 412l416-104M955 330l8 260q2 40-40 46" fill="none" stroke="#aab2b1" stroke-width="5"/>
+  <path d="M520 272 622 124q16-22 52-24l306-2-42 196-26 10-366-22z" fill="url(#pane)"/>
+  <path d="M1045 120h160l32 170-228 10-34-10zM1232 112h148q20 2 34 22l82 144-232 8z" fill="url(#pane)"/>
+  <g fill="#a33b33"><path d="M1060 292q10-46 90-42l78 6 6 34z"/><path d="M1262 282q20-36 96-34l42 30z"/></g>
+  <circle cx="1128" cy="186" r="36" fill="#e9b894"/><path d="M1090 182q4-50 44-48t40 42l-22-14-44 4z" fill="#6b625c"/><path d="M1070 290q6-62 60-62t68 62z" fill="#245e9c"/>
+  <g fill="none" stroke="#5d6668" stroke-width="7"><ellipse cx="880" cy="258" rx="46" ry="40"/><path d="M500 272l80-12 22 8M610 272l86-14 66 30" /></g>
+  <path d="M640 120h70L600 280h-46zM1260 122h40l-36 160h-30z" fill="#fff" opacity=".22"/>
+  <path d="M520 272 622 124q16-22 52-24l306-2-42 196-26 10-366-22zM1045 120h160l32 170-228 10-34-10zM1232 112h148q20 2 34 22l82 144-232 8zM1400 128l24 152" fill="none" stroke="#e8eded" stroke-width="9"/>
+  <path d="M1510 236h46v28h-46z" fill="#8d9698"/>
+  <path d="M962 310v278h320V300M1282 300l6 256 176-14M1500 282q30 60 30 150" fill="none" stroke="#9ba4a3" stroke-width="5"/>
+  <path d="M960 500l860-52" stroke="#fff" stroke-width="5" opacity=".8"/>
+  <path d="M906 612l566-46" stroke="#eef2f2" stroke-width="22"/><path d="M906 626l566-46" stroke="#7d888a" stroke-width="7"/>
+  <g stroke="#6d797a" stroke-width="5" fill="#eef2f2"><rect x="1216" y="336" width="62" height="18" rx="9"/><rect x="1486" y="322" width="62" height="18" rx="9"/><path d="M1002 262l62-6v40l-56 6zM996 302l-8 24h20l4-24z"/></g>
+  <circle cx="570" cy="420" r="13" fill="#f29a2e"/><circle cx="1782" cy="354" r="9" fill="#9aa3a2"/>
+  <path d="M96 396l440 28v100l-424-44z" fill="#3a4043"/>
+  <path d="${repeat(9, (index) => `M106 ${406 + index * 9}l420 ${24 + index}`)}" stroke="#cfd6d7" stroke-width="3.5" fill="none"/>
+  <g fill="#eef6f7" stroke="#b9c2c3" stroke-width="9"><circle cx="150" cy="446" r="32"/><circle cx="212" cy="450" r="32"/><circle cx="424" cy="462" r="36"/><circle cx="486" cy="468" r="36"/></g>
+  <g fill="#fff"><circle cx="140" cy="436" r="9"/><circle cx="202" cy="440" r="9"/><circle cx="413" cy="451" r="10"/><circle cx="475" cy="457" r="10"/></g>
+  <path d="M86 398l18-2 8 50-16 4zM500 426l26 2 12 52-26 2z" fill="#f29a2e"/><path d="M280 428h18v38h-18z" fill="#a3182a"/>
+  <g fill="#6a332e" stroke="#3d1c19" stroke-width="5"><rect x="168" y="444" width="52" height="74" rx="24"/><rect x="304" y="458" width="56" height="78" rx="26"/></g>
+  <path d="M86 514q30-14 60-2l380 44 84-12q14 14-4 32l-82 10-390-42q-46-6-48-30z" fill="#e4e9e9" stroke="#79858a" stroke-width="6"/>
+  <g stroke="#79858a" stroke-width="24" stroke-linecap="round" fill="none"><path d="M130 516q4 40 26 62M408 540q6 40 30 62"/></g>
+  <path d="M1776 446l74-6q22 12 6 30l-80 12z" fill="#e4e9e9" stroke="#79858a" stroke-width="6"/>
+  <path d="M206 576l154 12v54l-154-14z" fill="#f2c230" stroke="#222" stroke-width="5"/><path d="M208 578l18 1v48l-18-2z" fill="#245e9c"/><text x="288" y="623" transform="rotate(4 288 610)" text-anchor="middle" font-size="40" font-weight="800" fill="#17170f">RK 21A</text>
+  ${hubcap(728, 636, 104, 110)}${hubcap(1568, 578, 88, 96)}
+</g>`;
 
 const DRAWINGS = {
   travel: `
@@ -138,23 +173,9 @@ const DRAWINGS = {
     <g><path d="M1318 522h18l-3 17h-12z" fill="#c9573f"/><path d="M1327 522q-16-8-12-26 8 4 12 16 1-18 8-24 6 16-4 34z" fill="var(--bush)"/></g>`,
   auto: `
     <g transform="translate(976 612)">
-      <ellipse cx="4" cy="43" rx="178" ry="11" fill="var(--shade)"/>
-      <path d="M-86-33-57-77q5-8 15-8H34q10 0 15 8l35 44z" fill="url(#bodywork)"/><path d="M-50-83h92" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-      <path d="M-74-35-50-73h41v38zM-1-73h32q7 0 10 5l25 33H-1z" fill="url(#pane)"/>
-      <g><circle cx="-36" cy="-54" r="8" fill="#e9b894"/><path d="M-45-55q1-10 10-10t9 8z" fill="#4a2f23"/><path d="M-48-35q2-12 12-12t13 12z" fill="#245e9c"/><path d="M-58-42a7 7 0 0 1 7 7" fill="none" stroke="#111" stroke-width="3"/></g>
-      <path d="M8-35v-9q0-5 5-5h9q5 0 5 5v9z" fill="#5b3a2a"/>
-      <path d="M-50-73h12l-22 38h-14zM8-73h10L2-44v-20z" fill="#fff" opacity=".22"/><path d="M-74-35-50-73h41v38zM-1-73h32q7 0 10 5l25 33H-1z" fill="none" stroke="#aeb9ba" stroke-width="2.5"/><path d="M-66-35l14-38" stroke="#aeb9ba" stroke-width="2"/>
-      <path d="M-166-25q0-10 11-11l74-3H86l68 5q11 1 11 11v43h-331z" fill="url(#bodywork)"/><path d="M-160-31q40-5 76-5H84q40 1 76 7" stroke="#fff" stroke-width="3" fill="none"/>
-      <path d="M-166 4h331v16h-331z" fill="#a9b5b6" opacity=".55"/><path d="M-164-8h328" stroke="#e7ecec" stroke-width="5"/><path d="M-164-6h328" stroke="#8c999a" stroke-width="2"/>
-      <path d="M-5-37V17M-80-37q-6 26 4 54M68-37q12 22-2 34M-84-36H-5" stroke="#9fabac" stroke-width="2" fill="none"/><path d="M-150-34h62" stroke="#b6c0c1" stroke-width="2"/>
-      <g fill="#dfe6e6" stroke="#6d797a" stroke-width="1.6"><rect x="-30" y="-24" width="17" height="5" rx="2.5"/><rect x="42" y="-24" width="17" height="5" rx="2.5"/></g>
-      <path d="M-76-40h-12v-8q9-2 12 4z" fill="#dfe6e6" stroke="#6d797a" stroke-width="1.5"/><path d="M-112-37l-9-34" stroke="#555" stroke-width="1.6"/><path d="M112-20h13v9h-13z" fill="none" stroke="#9fabac" stroke-width="1.6"/>
-      <path d="M-134 20q2-31 30-31t30 31zM74 20q2-31 30-31t30 31z" fill="#26292b"/><path d="M-134 18q2-29 30-29t30 29M74 18q2-29 30-29t30 29" stroke="#dfe6e6" stroke-width="3" fill="none"/>
-      <path d="M-176 8h22v10h-22q-4-5 0-10zM152 8h22q4 5 0 10h-22z" fill="#dfe6e6" stroke="#7b8889" stroke-width="1.6"/><path d="M-176 13h20m310 0h20" stroke="#4b5354" stroke-width="2.5"/>
-      <path d="M-169-27h7q5 8 0 17h-7q-4-8 0-17z" fill="#fff4c4" stroke="#7b8889" stroke-width="1.8"/><path d="M-161-27h7v9h-7z" fill="#f29a2e"/><path d="M156-27h9v21h-9z" fill="#c11f2d" stroke="#7b8889" stroke-width="1.5"/><path d="M156-20h9" stroke="#f29a2e" stroke-width="4"/>
-      <path d="M-180 19h34v13h-34z" fill="#f2c230" stroke="#222" stroke-width="2"/><text x="-163" y="29" text-anchor="middle" font-size="7" font-weight="700" fill="#222">KRO 125</text>
-      <path d="M150 26h22v5h-22z" fill="#6d797a"/><text x="118" y="0" font-size="9" font-weight="700" font-style="italic" fill="#6d797a">125p</text>
-      ${wheel(-104, 20, 25)}${wheel(104, 20, 25)}
+      <ellipse cx="2" cy="45" rx="180" ry="11" fill="var(--shade)"/>
+      ${FIAT}
+      <g class="owner-tag" transform="translate(34 0)"><path d="M-78-130h156q10 0 10 10v12q0 10-10 10H12l-12 11-12-11h-66q-10 0-10-10v-12q0-10 10-10z" fill="#fffdf4" stroke="#17170f" stroke-width="2.5"/><text y="-108" text-anchor="middle" font-size="19" font-weight="800" fill="#17170f">{owner}</text></g>
     </g>`,
 };
 
@@ -183,7 +204,7 @@ const cloud = (x, y, scale) => `<g transform="translate(${x} ${y}) scale(${scale
 function sceneMarkup(language, active) {
   const spots = ['travel', 'agricultural', 'property', 'life', 'business', 'auto'].map((key) => {
     const service = SERVICES.find((item) => item.key === key)[language];
-    return `<g class="spot" role="button" tabindex="0" data-service="${key}" aria-pressed="${key === active}" aria-label="${service.object}: ${service.name}">${DRAWINGS[key]}</g>`;
+    return `<g class="spot" role="button" tabindex="0" data-service="${key}" aria-pressed="${key === active}" aria-label="${service.object}: ${service.name}">${DRAWINGS[key].replace('{owner}', TEXT[language].fiatTag)}</g>`;
   });
   return `<svg id="scene" viewBox="0 60 1440 640" preserveAspectRatio="xMidYMid slice">
     <path d="M-400-400h2240v1000H-400z" fill="url(#sky)"/>

@@ -106,6 +106,8 @@ const contactDetails = () => `
   <p><a href="mailto:${EMAIL}">${EMAIL}</a><br>${t('address')}</p>
   <p><a href="${MAP_LINK}" target="_blank" rel="noopener">${t('directions')}</a></p>`;
 
+const fiatCard = () => `<div class="fiat-card"><svg viewBox="-188 -92 368 146" aria-hidden="true">${FIAT}</svg><p><strong>${t('fiatTitle')}</strong> ${t('fiatText')}</p></div>`;
+
 function VariantA() {
   return `
   ${header()}
@@ -118,6 +120,7 @@ function VariantA() {
           <p>${t('leadA')}</p>
           <div class="actions"><a class="button sign" href="#contact">${t('quote')}</a><a class="button line" href="${MAP_LINK}" target="_blank" rel="noopener">${t('directions')}</a></div>
           ${status()}
+          ${fiatCard()}
         </div>
       </div>
     </section>

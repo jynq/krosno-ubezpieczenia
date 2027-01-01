@@ -97,6 +97,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12
 #scene .spot { cursor: pointer; outline: none; } .spot:focus-visible { filter: drop-shadow(0 0 5px #f2c230); } #scene[data-event=property] .standing-tree { display: none; }
 .map { grid-column: 1 / -1; width: 100%; height: 420px; border: 0; border-radius: 8px; background: var(--line); }
 .smoke { animation: drift 3.2s ease-in-out infinite alternate; } .flash { animation: flash 2.4s infinite; } @keyframes drift { to { transform: translate(8px, -7px); } } @keyframes flash { 0%, 76%, 84%, 100% { opacity: 0; } 78%, 82%, 90% { opacity: 1; } }
+.fiat-card { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 12px 14px; border-radius: 10px; background: #ffffff1a; color: #fff; } .fiat-card svg { width: 128px; flex: none; } .fiat-card p { font-size: 15px; margin: 0; } .fiat-card strong { display: block; font-size: 18px; }
+.about-b .fiat-card, .finish .fiat-card { margin-top: 0; }
 .contact-a h3 { margin-top: 28px; } .contact-a p + p { margin-top: 12px; } .contact-b p + p { margin-top: 12px; }
 :root .contact-a .sent, :root .contact-b .sent { background: var(--bg); }
 
